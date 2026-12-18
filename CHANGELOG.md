@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/LDeakin/unsafe_cell_slice/compare/v0.2.4...HEAD)
 
+### Added
+- Add `UnsafeCellSlice::from_cells()`: make a slice from shared cells, without a mutable borrow of the whole slice (for example, from a pointer and length on several threads at once)
+- Add `UnsafeCellSlice::as_mut_ptr()`
+
 ## [0.2.4](https://github.com/LDeakin/unsafe_cell_slice/releases/tag/v0.2.4) - 2026-11-09
 
 ### Added

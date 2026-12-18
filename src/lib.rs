@@ -92,6 +92,24 @@ impl<'a, T> UnsafeCellSlice<'a, T> {
         Self(unsafe { &*ptr })
     }
 
+    /// Create a new [`UnsafeCellSlice`] from a shared slice of cells.
+    ///
+    /// Unlike [`UnsafeCellSlice::new`], this makes no mutable borrow of the whole slice, so
+    /// slices over the same memory can be made on several threads at once (each then
+    /// accessing only its own subslices), for example from a raw pointer and length handed
+    /// across a C interface.
+    #[must_use]
+    pub fn from_cells(cells: &'a [std::cell::UnsafeCell<T>]) -> Self {
+        Self(cells)
+    }
+
+    /// A raw pointer to the first element, valid for writes to the elements a caller
+    /// may access (see [`UnsafeCellSlice::index_mut`]).
+    #[must_use]
+    pub fn as_mut_ptr(&self) -> *mut T {
+        std::cell::UnsafeCell::raw_get(self.0.as_ptr())
+    }
+
     /// Create a new [`UnsafeCellSlice`] from the spare capacity in a [`Vec`].
     ///
     /// The elements are uninitialised, but this is not reflected in the type.
